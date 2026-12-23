@@ -1,0 +1,92 @@
+[
+  {
+    "nome": "Preço em dia: ficha técnica e revisão mensal de preços para padarias",
+    "quem_paga": "Dono de padaria ou confeitaria independente, com produção própria, que não reajusta ou reajusta no olho",
+    "problema": "O custo dos insumos sobe e o preço no balcão não acompanha, porque ninguém refaz a conta de cada produto todo mês",
+    "evidencias": [
+      {"url": "https://www.correiodamanha.com.br/nacional/sao-paulo/campinas/regiao-de-campinas/2026/12/amp/343683-bares-projetam-alta-na-receita-mas-custos-pesam-no-setor.html", "data": "16/12/2026", "mostra": "Alimentação e bebidas subiu 7,25% de janeiro a novembro; 39% dos bares e restaurantes não reajustaram em 12 meses e 24% reajustaram abaixo da inflação (Abrasel; não é pesquisa só de padarias)"},
+      {"url": "https://eshoje.com.br/economia/2026/09/lucro-cresce-em-bares-e-restaurantes-mas-maioria-ainda-enfrenta-dificuldades/", "data": "13/09/2026", "mostra": "36% não conseguiram reajustar; só 42% tiveram lucro em julho; a matéria cita formar preços corretamente como parte da gestão a profissionalizar"},
+      {"url": "https://monitormercantil.com.br/setor-de-panificacao-movimentou-r-178-bilhoes-em-2024/", "data": "27/10/2025", "mostra": "Estudo do setor de panificação lista o aumento dos insumos entre as grandes dores; a caixa de ovos em São Paulo chegou a variar 45% em um mês"}
+    ],
+    "investimento": 12000,
+    "lucro_mes": 3816,
+    "trabalho_mes": 2580,
+    "contra": "Já existe software barato: Chef.IA a R$ 59 por mês, mise com começo grátis, Saipos com ficha técnica. O dono pode não passar as notas e receitas, e pode achar caro pagar R$ 350. Abaixo de 11 clientes fixos a conta não fecha. Não encontrei quanto padarias pagam hoje por esse serviço.",
+    "capital_teste": 1800,
+    "prazo_teste_dias": 60,
+    "sinal_de_parar": "menos de 3 de 15 padarias visitadas pagam R$ 175 pelo primeiro mês, ou menos de 2 das 3 aceitam seguir a R$ 350, ou cada uma toma mais de 2,5 horas por mês depois da montagem",
+    "origem_dos_numeros": "estimativa da IA: 14 clientes x R$ 350 = R$ 4.900; menos 16% (imposto e calote/cancelamento) = R$ 4.116; menos R$ 300 de ferramentas = R$ 3.816. Horas: 14 x 2,5 h = 35 h + 8 h de venda = 43 h. Trabalho: 43 h x R$ 60 = R$ 2.580. Investimento: modelos e automação 4.000 + visitas 3.000 + contrato e abertura 2.000 + reserva 3.000"
+  },
+  {
+    "nome": "Mutirão do cadastro fiscal: produtos prontos para a nota de março de 2027",
+    "quem_paga": "Padaria do Simples Nacional que emite NFC-e, ou o escritório de contabilidade que a atende",
+    "problema": "A partir de 1º de março de 2027 a nota do Simples passa a levar IBS e CBS, e cada produto precisa de NCM e classificação certos no cadastro",
+    "evidencias": [
+      {"url": "https://www.geradordanfe.com.br/artigos/ato-conjunto-rfb-cgibs-7-2026-simples-nacional", "data": "13/12/2026", "mostra": "O Ato Conjunto RFB/CGIBS nº 7/2026 passou a obrigação da NF-e e da NFC-e do Simples para 1º de março de 2027"},
+      {"url": "https://contadores.cnt.br/projetos/45/noticias/tecnicas/2026/02/27/esquecidas-na-lei-padarias-temem-perder-descontos-concedidos-a-bares-e-restaurantes.html", "data": "27/02/2026", "mostra": "A padaria Ceci, em São Paulo, mantém uma pessoa só para o cadastro de produtos; o advogado do Sampapão pede atenção à classificação correta pelo NCM"},
+      {"url": "https://www.contabeis.com.br/noticias/78985/tudo-sobre/", "data": "25/08/2026", "mostra": "60,9% de 1.480 empresários de bares e restaurantes dizem não estar preparados para a reforma (Abrasel)"}
+    ],
+    "investimento": 6000,
+    "lucro_mes": 1198,
+    "trabalho_mes": 2580,
+    "contra": "A demanda se concentra perto do prazo e depois cai. O MEI fica dispensado de destacar os valores, e 63,83% das empresas de panificação são MEI. O sistema de emissão e o contador podem resolver sem cobrar à parte, e já há consulta em lote de até 1.000 produtos. Erro de classificação gera responsabilidade: precisa de contador revisando.",
+    "capital_teste": 1200,
+    "prazo_teste_dias": 30,
+    "sinal_de_parar": "até o dia 30, menos de 3 pedidos pagos de R$ 600, ou o contador revisor corrige mais de 5% dos itens, ou cada cadastro toma mais de 5 horas",
+    "origem_dos_numeros": "estimativa da IA para o primeiro ano: 4 meses x 7 cadastros x R$ 600 = R$ 16.800; 8 meses x 10 clientes x R$ 120 = R$ 9.600; total R$ 26.400; menos 16% = R$ 22.176; menos contador 28 x R$ 150 = R$ 4.200; menos ferramentas R$ 3.600; sobra R$ 14.376 no ano = R$ 1.198 por mês. Trabalho: 43 h x R$ 60 = R$ 2.580. Investimento: base validada por contador 3.000 + ferramentas 1.000 + visitas 1.000 + contrato 1.000"
+  },
+  {
+    "nome": "Conferência de repasses: aplicativos, vale-refeição e maquininha",
+    "quem_paga": "Padaria ou lanchonete que vende por mais de um aplicativo e aceita vale-refeição",
+    "problema": "O dinheiro chega em datas diferentes e com vários descontos misturados, e o dono não sabe se recebeu o valor certo",
+    "evidencias": [
+      {"url": "https://www.tnh1.com.br/noticia/nid/99food-atrasa-pagamentos-a-restaurantes-parceiros-e-reclamacoes-disparam/", "data": "03/07/2026", "mostra": "Restaurantes relatam ter recebido só metade do devido pela 99Food e reclamam de descontos de anúncios e do suporte; a empresa fala em inconsistência temporária de um parceiro"},
+      {"url": "https://www.contabeis.com.br/noticias/81128/justica-restabelece-teto-de-taxas-e-regras-do-vale-refeicao/", "data": "25/11/2026", "mostra": "Voltaram a valer o teto de 3,6% na taxa do vale-refeição e o repasse em até 15 dias, dois pontos que o lojista passa a poder conferir"},
+      {"url": "https://www.em.com.br/mundo-corporativo/2026/02/amp/7347700-falhas-em-taxas-afetam-pmes-que-usam-maquininhas.html", "data": "04/02/2026", "mostra": "Texto de divulgação de empresa do ramo afirma que divergências de taxa e antecipações não autorizadas afetam pequenas empresas; é fonte interessada"}
+    ],
+    "investimento": 15000,
+    "lucro_mes": 2540,
+    "trabalho_mes": 2580,
+    "contra": "Aliv Hub, Glutões e Koncili já oferecem conferência do repasse do iFood. A loja com poucos pedidos resolve na planilha. É preciso lidar com dados financeiros de terceiros. Não encontrei quanto uma padaria perde por erro de repasse, nem se ela perde. A regra do vale-refeição ainda pode mudar na Justiça.",
+    "capital_teste": 1000,
+    "prazo_teste_dias": 45,
+    "sinal_de_parar": "em 5 lojas com 90 dias de extrato conferidos, menos de 3 têm diferença acima de R$ 250 por mês, ou nenhuma paga a mensalidade",
+    "origem_dos_numeros": "estimativa da IA: 14 clientes x R$ 250 = R$ 3.500; menos 16% = R$ 2.940; menos R$ 400 de ferramentas = R$ 2.540. Horas: 14 x 2,5 h = 35 h + 8 h de venda = 43 h. Trabalho: 43 h x R$ 60 = R$ 2.580. Investimento: leitura dos extratos 8.000 + contrato e proteção de dados 3.000 + visitas 2.000 + reserva 2.000"
+  },
+  {
+    "nome": "Validade em ordem: etiquetas, rotina e papelada da vigilância",
+    "quem_paga": "Padaria com cozinha própria, sem nutricionista fixo, na cidade onde você mora",
+    "problema": "Produto vencido, sem etiqueta ou sem documento leva a descarte, auto de infração e interdição",
+    "evidencias": [
+      {"url": "https://tribunahoje.com/noticias/cidades/2026/11/24/199557-vigilancia-sanitaria-interdita-uma-padaria-no-benedito-bentes", "data": "24/11/2026", "mostra": "Padaria em Maceió interditada: 35 kg de farinha vencida e troca de etiqueta em panetones; multa de R$ 180 a R$ 38 mil em caso de reincidência"},
+      {"url": "https://abcdjornal.com.br/sao-bernardo/noticia/2026/11/15/padaria-e-interditada-apos-flagrante-de-alimentos-vencidos-e-maquinas-caca-niqueis-em-sao-bernardo/", "data": "15/11/2026", "mostra": "Padaria em São Bernardo interditada: alimentos vencidos, sem licença sanitária e sem documento do controle de pragas"},
+      {"url": "https://rc24h.com.br/cozinha-de-padaria-e-interditada-apos-descarte-de-300-quilos-de-alimentos-em-cabo-frio/", "data": "24/08/2026", "mostra": "Cozinha de padaria em Cabo Frio interditada: cerca de 300 kg descartados e carnes sem etiqueta de origem e validade"}
+    ],
+    "investimento": 10000,
+    "lucro_mes": 2574,
+    "trabalho_mes": 2580,
+    "contra": "Há app de etiqueta grátis para baixar (XMenu TAG) e kit pronto com 124 documentos para padaria. Nutricionistas já prestam o serviço, e a regra local pode exigir um. É presencial, o que limita a poucos clientes por semana. Quem mais precisa pode ser quem menos quer pagar. As interdições mostram o problema, não mostram disposição de pagar.",
+    "capital_teste": 1500,
+    "prazo_teste_dias": 45,
+    "sinal_de_parar": "menos de 2 de 12 padarias visitadas pagam R$ 900 pela implantação, ou a equipe deixa de etiquetar na terceira semana, ou a regra da cidade exige responsável técnico que você não tem",
+    "origem_dos_numeros": "estimativa da IA: 1 implantação de R$ 900 + 9 clientes x R$ 300 = R$ 3.600; menos 16% = R$ 3.024; menos R$ 250 de revisão de nutricionista e R$ 200 de ferramentas = R$ 2.574. Horas: 8 h + 9 x 3 h = 35 h + 8 h de venda = 43 h. Trabalho: 43 h x R$ 60 = R$ 2.580. Investimento: kit de demonstração 2.000 + modelos validados por nutricionista 3.000 + visitas 3.000 + contrato 2.000"
+  },
+  {
+    "nome": "Fornada certa: previsão diária de produção para reduzir sobras",
+    "quem_paga": "Padaria com produção própria e sobra diária, com venda registrada por produto",
+    "problema": "A padaria assa pelo costume, e o que não vende até o fim do dia vira descarte ou desconto",
+    "evidencias": [
+      {"url": "https://gironews.com/food-service/padarias-transformam-desperdicio-em-nova-fonte-de-renda/", "data": "08/07/2026", "mostra": "Pães e doces não vendidos acabam muitas vezes descartados; mais de 2.500 padarias estão cadastradas na Food To Save para vender o excedente"},
+      {"url": "https://www.infomoney.com.br/business/como-a-food-to-save-impediu-que-parceiros-jogassem-r-31-milhoes-no-lixo-em-2025/", "data": "26/02/2026", "mostra": "O presidente da Food To Save diz que o descarte consome em média 1% do faturamento bruto das redes; é fonte interessada e fala de redes"},
+      {"url": "https://supervarejo.com.br/especial/como-a-padaria-do-supermercado-pode-reduzir-desperdicios-e-ganhar-eficiencia", "data": "24/10/2025", "mostra": "Equilibrar produção, frescor e sobras é tratado como desafio diário da padaria de supermercado"}
+    ],
+    "investimento": 12000,
+    "lucro_mes": 2556,
+    "trabalho_mes": 2580,
+    "contra": "O ganho pode não pagar a mensalidade: com 1% de descarte, uma padaria que fatura R$ 100 mil por mês (exemplo) perde R$ 1.000; cortar um terço dá R$ 333. A Food To Save já resolve parte da sobra sem mudar a produção. Muita padaria não registra venda e sobra por produto. Reduzir demais causa falta no balcão.",
+    "capital_teste": 1200,
+    "prazo_teste_dias": 45,
+    "sinal_de_parar": "em 3 padarias, depois de 2 semanas de medição e 4 de previsão, a economia fica abaixo de R$ 400 por mês em 2 delas, ou a falta de produto aumenta",
+    "origem_dos_numeros": "estimativa da IA: 17 clientes x R$ 200 = R$ 3.400; menos 16% = R$ 2.856; menos R$ 300 de ferramentas = R$ 2.556. Horas: 17 x 2 h = 34 h + 9 h de venda = 43 h. Trabalho: 43 h x R$ 60 = R$ 2.580. Investimento: planilha e previsão 5.000 + balanças 2.000 + visitas 3.000 + contrato 2.000"
+  }
+]
