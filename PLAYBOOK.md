@@ -24,14 +24,15 @@ flowchart LR
 
 ```
 radar-de-oportunidades/
-├── kit/index.html, conta.js     a calculadora no navegador
+├── kit/index.html, conta.js     a página no navegador
+├── kit/filtro.js                o filtro dentro da página
 ├── kit/pedido.js                o texto do pedido (fonte única)
 ├── radar/conta.py               a conta da espera e a régua do negócio
 ├── radar/filtro.py              os vereditos
 ├── radar/__main__.py            os comandos
 ├── .claude/skills/varredura/    a receita que a IA segue
 ├── exemplos/padarias/           uma varredura real
-└── tests/test_radar.py          13 testes
+└── tests/test_radar.py          16 testes
 ```
 
 ## 4. Passos
@@ -45,7 +46,7 @@ Conferência: `ls -A` → `.claude .git exemplos kit radar tests`.
 
 ### Passo 2 — A conta (🤖 Claude Code ou Codex)
 Pedido:
-> Crie `radar/conta.py` só com a biblioteca padrão. Função `espera(capital, taxa, ir, inflacao)`: rendimento bruto, depois do imposto e em poder de compra, por ano, e em quantos anos dobra (`None` se não dobra). Função `negocio(investimento, lucro_mes, trabalho_mes, rampa, premio, revenda, taxa, ir)`: mínimo por mês, meses até o investimento voltar e meses até empatar com o dinheiro parado, até 360. Recuse números inválidos com `ValueError`. Escreva os testes antes.
+> Crie `radar/conta.py` só com a biblioteca padrão. Função `espera(capital, taxa, ir, inflacao)`: rendimento bruto, depois do imposto e em poder de compra, por ano, e em quantos anos dobra (`None` se não dobra). Função `negocio(investimento, lucro_mes, trabalho_mes, rampa, premio, revenda, taxa, ir)`: mínimo por mês, se paga a espera (alcança o mínimo e empata em até 10 anos), meses até o investimento voltar e meses até empatar com o dinheiro parado, até 360. Recuse números inválidos com `ValueError`. Escreva os testes antes.
 
 Arquivo pronto: [`radar/conta.py`](radar/conta.py). Conferência, com o comando do passo 5 pronto: `python3 -m radar conta --capital 2000000` → a linha `Bruto` mostra `R$ 273.000 por ano`.
 
@@ -60,10 +61,10 @@ Arquivo pronto: [`radar/filtro.py`](radar/filtro.py).
 
 ### Passo 5 — Os comandos e os testes (🤖 IA)
 Arquivos prontos: [`radar/__main__.py`](radar/__main__.py) e [`tests/test_radar.py`](tests/test_radar.py). O `radar/__init__.py` pode ficar vazio.
-Conferência: `python3 -m unittest discover -s tests` → `Ran 13 tests` e `OK`.
+Conferência: `python3 -m unittest discover -s tests` → `Ran 16 tests` e `OK`.
 
 ### Passo 6 — A página (🤖 IA)
-[`kit/index.html`](kit/index.html) usa [`kit/conta.js`](kit/conta.js), a mesma conta em JavaScript. Um dos testes compara as duas. Conferência: abra `kit/index.html` no navegador e digite `2.000.000` → `R$ 273.000 por ano`.
+[`kit/index.html`](kit/index.html) usa [`kit/conta.js`](kit/conta.js), a mesma conta em JavaScript. O [`kit/filtro.js`](kit/filtro.js) repete o filtro. Dois testes comparam a página com o programa. Conferência: abra `kit/index.html` no navegador e digite `2.000.000` → `R$ 273.000 por ano`.
 
 ### Passo 7 — A skill (🧠 você)
 Salve [`.claude/skills/varredura/SKILL.md`](.claude/skills/varredura/SKILL.md). Ela manda a IA fazer a conta, seguir o pedido, salvar `oportunidades.json` e mostrar o filtro sem mexer nos números.

@@ -4,10 +4,12 @@ Simplificações (de propósito): taxa constante, IR aplicado todo ano sobre o r
 Taxas-padrão conferidas em 23/12/2026: CDI 13,65% (Banco Central, série SGS 4389); IPCA de 12 meses até nov/2026
 4,82% (IBGE, tabela 7060). A taxa muda: confira a de hoje e passe com --taxa e --inflacao.
 """
-from math import log
+from math import ceil, log
 
 TAXA, IR, INFLACAO, DATA = 13.65, 15.0, 4.82, "23/12/2026"
 LIMITE_MESES = 360
+RAMPA = 6  # regra do kit: meses até a sobra cheia, quando ninguém informa
+PRAZO_ANOS = 10  # regra do kit: empate depois disso não vale a troca. Mude com --prazo.
 
 
 def numero(nome, v, minimo=0.0, maximo=None):
@@ -27,13 +29,16 @@ def espera(capital, taxa=TAXA, ir=IR, inflacao=INFLACAO):
     return {"bruto": linha(bruto), "liquido": linha(liquido), "real": linha(real)}
 
 
-def negocio(investimento, lucro_mes, trabalho_mes=0, rampa=0, premio=0, revenda=0, taxa=TAXA, ir=IR):
+def negocio(investimento, lucro_mes, trabalho_mes=0, rampa=0, premio=0, revenda=0, taxa=TAXA, ir=IR,
+            prazo_anos=PRAZO_ANOS):
     """lucro_mes = o que sobra no mês antes de pagar você; trabalho_mes = quanto vale o seu mês de trabalho;
     rampa = meses até chegar no lucro cheio; premio = pontos ao ano a mais que você quer por correr risco;
-    revenda = quanto do investimento (%) você recupera se fechar."""
+    revenda = quanto do investimento (%) você recupera se fechar;
+    prazo_anos = até quando você aceita esperar o empate. Paga a espera = alcança o mínimo E empata dentro do prazo."""
     numero("investimento", investimento, 1); numero("lucro_mes", lucro_mes, -1e12); numero("trabalho_mes", trabalho_mes)
     numero("rampa", rampa, 0, 120); numero("premio", premio, 0, 100); numero("revenda", revenda, 0, 100)
-    numero("taxa", taxa, 0, 100); numero("ir", ir, 0, 100)
+    numero("taxa", taxa, 0, 100); numero("ir", ir, 0, 100); numero("prazo_anos", prazo_anos, 1, 30)
+    rampa = ceil(rampa)  # mês quebrado conta inteiro
     liquido = taxa / 100 * (1 - ir / 100)
     minimo = investimento * (liquido + premio / 100) / 12 + trabalho_mes
     m = (1 + liquido) ** (1 / 12) - 1
@@ -51,5 +56,6 @@ def negocio(investimento, lucro_mes, trabalho_mes=0, rampa=0, premio=0, revenda=
             empate = mes
         if volta and empate:
             break
-    return {"minimo_mes": minimo, "paga_a_espera": lucro_mes >= minimo, "falta_mes": max(0.0, minimo - lucro_mes),
+    return {"minimo_mes": minimo, "paga_a_espera": lucro_mes >= minimo and empate is not None and empate <= prazo_anos * 12,
+            "falta_mes": max(0.0, minimo - lucro_mes),
             "volta_meses": volta, "empate_meses": empate}

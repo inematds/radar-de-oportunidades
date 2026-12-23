@@ -184,7 +184,7 @@ A decisão é sua.
 
 ## Saída do filtro
 
-Comando: `python3 -m radar filtro oportunidades.json --capital 200000`
+Comando: `python3 -m radar filtro exemplos/padarias/oportunidades.json --capital 200000` (na pasta do kit)
 
 ```
 [TESTE PEQUENO] Preço em dia: ficha técnica e revisão mensal de preços para padarias

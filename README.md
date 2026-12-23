@@ -6,7 +6,7 @@
 
 ## O que é
 
-O Radar de Oportunidades é um kit gratuito para quem tem um dinheiro guardado e pensa em abrir um negócio. Ele inverte a ordem: antes de pagar ponto, reforma e estoque, você calcula quanto o dinheiro rende parado, usa a IA para procurar problemas reais que alguém paga para resolver e passa cada ideia por um filtro. Você só testa, e pequeno, a ideia que paga mais do que a espera. Para usar a calculadora basta um navegador. Para a varredura, uma IA que pesquise na internet. O kit não recomenda banco nem investimento e não promete resultado.
+O Radar de Oportunidades é um kit gratuito para quem tem um dinheiro guardado e pensa em abrir um negócio. Ele inverte a ordem: antes de pagar ponto, reforma e estoque, você calcula quanto o dinheiro rende parado, usa a IA para procurar problemas reais que alguém paga para resolver e passa cada ideia por um filtro. Você só testa, e pequeno, a ideia que paga mais do que a espera. Para a conta e o filtro basta um navegador. Para a varredura, uma IA que pesquise na internet. O kit não recomenda banco nem investimento e não promete resultado.
 
 **Pedido para colar na sua IA (Claude Code ou Codex):**
 
@@ -25,7 +25,7 @@ O Radar de Oportunidades é um kit gratuito para quem tem um dinheiro guardado e
 |---|---|---|
 | **Roadmap** (entender) | [o guia](https://inematds.github.io/radar-de-oportunidades/guia/) | por que o dinheiro parado virou concorrente do negócio, as 3 partes, as dúvidas |
 | **Playbook** (construir do zero) | [PLAYBOOK.md](PLAYBOOK.md) | da pasta vazia à primeira varredura filtrada |
-| **Kit** (as peças prontas) | este repositório | calculadora, pedido, skill e filtro, com 13 testes |
+| **Kit** (as peças prontas) | este repositório | calculadora, pedido, skill e filtro, com 16 testes |
 
 ---
 
@@ -35,7 +35,7 @@ Testado em Ubuntu 24.04 com Python 3.12, em 23/12/2026. Só Python (3.9 ou mais 
 
 ```bash
 git clone https://github.com/inematds/radar-de-oportunidades.git && cd radar-de-oportunidades
-python3 -m unittest discover -s tests                 # 13 testes
+python3 -m unittest discover -s tests                 # 16 testes
 python3 -m radar conta --capital 2000000              # quanto rende parado
 python3 -m radar negocio --investimento 1000000 --lucro-mes 30000 --trabalho-mes 10000 --rampa 12
 python3 -m radar pedido --interesse "padarias" --cidade "Curitiba" --capital 200000 --horas 10
@@ -49,6 +49,7 @@ Taxas-padrão de 23/12/2026: CDI 13,65% (Banco Central, série 4389) e IPCA de 1
 - **Rendimento líquido** = taxa × (1 − imposto). O imposto de 15% vale para mais de 2 anos; antes é maior.
 - **Poder de compra** = (1 + líquido) ÷ (1 + inflação) − 1.
 - **Mínimo por mês do negócio** = investimento × (líquido + prêmio pelo risco) ÷ 12 + o seu trabalho.
+- **Paga a espera** = alcança o mínimo **e** empata com o dinheiro parado em até 10 anos (regra do kit; mude com `--prazo`). A conta inclui os meses até chegar na sobra cheia: 6, se ninguém disser.
 - **Empate** = o mês em que o que o negócio já deu (e rendeu) alcança o que o dinheiro teria virado parado.
 - Simplificações: taxa constante, imposto cobrado todo ano sobre o rendimento, sem tarifas.
 
@@ -57,7 +58,7 @@ Taxas-padrão de 23/12/2026: CDI 13,65% (Banco Central, série 4389) e IPCA de 1
 | Veredito | Quando |
 |---|---|
 | `VOLTA PARA A PESQUISA` | falta campo, ou não há prova de 2 sites diferentes |
-| `NÃO PAGA A ESPERA` | o lucro estimado fica abaixo do mínimo por mês |
+| `NÃO PAGA A ESPERA` | o lucro estimado fica abaixo do mínimo por mês, ou o empate não vem no prazo |
 | `NÃO CABE` | o investimento passa do seu capital |
 | `DIMINUA O TESTE` | o teste passa de 2% do capital (`--teto-teste`) ou de 90 dias |
 | `TESTE PEQUENO` | passou em tudo. Não é garantia: o filtro não abre os links nem julga a estimativa |
@@ -66,7 +67,7 @@ Taxas-padrão de 23/12/2026: CDI 13,65% (Banco Central, série 4389) e IPCA de 1
 
 | Arquivo | Para que serve |
 |---|---|
-| `kit/index.html`, `kit/conta.js` | a calculadora no navegador |
+| `kit/index.html`, `kit/conta.js`, `kit/filtro.js` | a página: conta, pedido e filtro no navegador |
 | `kit/pedido.js` | a fonte única do pedido de varredura (página e comando leem daqui) |
 | `radar/conta.py`, `radar/filtro.py` | a conta e o filtro |
 | `.claude/skills/varredura/SKILL.md` | a receita que a IA segue |
@@ -75,7 +76,7 @@ Taxas-padrão de 23/12/2026: CDI 13,65% (Banco Central, série 4389) e IPCA de 1
 
 ### O que os testes cobrem
 
-A simulação de R$ 2 milhões, inflação maior que o rendimento, mínimo do negócio, empate depois da volta do investimento, negócio que nunca empata, entradas inválidas, a página fazendo a mesma conta do programa, todos os vereditos, dois links do mesmo site, link falso, campo vazio, pedido preenchido e arquivo inválido.
+A simulação de R$ 2 milhões, inflação maior que o rendimento, mínimo do negócio, empate depois da volta do investimento, negócio que nunca empata, entradas inválidas, negócio que passa do mínimo mas não empata no prazo, a página dando a mesma conta e os mesmos vereditos do programa, todos os vereditos, dois links do mesmo site, link falso, campo vazio, pedido preenchido e arquivo inválido.
 
 ## O processo, do início ao fim
 

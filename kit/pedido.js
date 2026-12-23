@@ -10,7 +10,7 @@ Trabalhe em quatro rodadas e me mostre o resultado de cada uma:
 
 Regras: não invente número. Todo valor em dinheiro é estimativa sua e deve vir marcado assim, com a conta. Não recomende banco, produto financeiro nem investimento. Não contate ninguém. A decisão é minha.
 
-No fim, entregue também um arquivo oportunidades.json, com uma lista neste formato:
-[{"nome":"", "quem_paga":"", "problema":"", "evidencias":[{"url":"", "data":"", "mostra":""}], "investimento":0, "lucro_mes":0, "trabalho_mes":0, "contra":"", "capital_teste":0, "prazo_teste_dias":0, "sinal_de_parar":"", "origem_dos_numeros":"estimativa da IA: a conta"}]
-investimento = para montar de verdade. lucro_mes = o que sobra antes de pagar o meu trabalho. trabalho_mes = quanto vale o meu mês nesse negócio.`;
+No fim, escreva também aqui no chat uma lista neste formato, para eu colar no filtro (se você cria arquivos, salve como oportunidades.json):
+[{"nome":"", "quem_paga":"", "problema":"", "evidencias":[{"url":"", "data":"", "mostra":""}], "investimento":0, "lucro_mes":0, "trabalho_mes":0, "meses_ate_lucro":0, "contra":"", "capital_teste":0, "prazo_teste_dias":0, "sinal_de_parar":"", "origem_dos_numeros":"estimativa da IA: a conta"}]
+investimento = para montar de verdade. lucro_mes = o que sobra antes de pagar o meu trabalho. trabalho_mes = quanto vale o meu mês nesse negócio. meses_ate_lucro = quantos meses até chegar nessa sobra.`;
 if (typeof module !== 'undefined') module.exports = {PEDIDO};
