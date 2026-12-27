@@ -27,6 +27,32 @@ O Radar de Oportunidades é um kit gratuito para quem tem um dinheiro guardado e
 | **Playbook** (construir do zero) | [PLAYBOOK.md](PLAYBOOK.md) | da pasta vazia à primeira varredura filtrada |
 | **Kit** (as peças prontas) | este repositório | calculadora, pedido, skill e filtro, com 16 testes |
 
+## Quanto custa
+
+O guia, a calculadora e o filtro são grátis e o kit não cobra por uso. Só a varredura usa IA: você precisa de uma que pesquise na internet, e ela gasta o limite do seu plano. Confira o preço da assinatura no site oficial.
+
+- **🧠 IA:** Pesquisa problemas reais na internet, com link, monta as ideias e tenta derrubar cada uma. Gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** A conta da espera, o texto do pedido e o filtro. Rodam no navegador ou no computador, sem gastar IA.
+
+## O que vem no kit
+
+Este kit serve para comparar uma ideia de negócio com o seu dinheiro parado, procurar problemas reais com a IA e separar o que merece um teste pequeno. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Conta da espera](kit/conta.js)**: mostra quanto o dinheiro rende parado: bruto, depois do imposto e descontada a inflação. É simulação, com taxa constante.
+- **[Régua do negócio](kit/index.html)**: calcula quanto precisa sobrar por mês e em quantos meses o negócio empata com o dinheiro parado.
+- **[Pedido de varredura](kit/pedido.js)**: orienta a IA em quatro rodadas: achar sinais com link, juntar ideias, tentar derrubar cada uma e desenhar um teste.
+- **[Filtro das ideias](kit/filtro.js)**: confere os campos, se há dois sites diferentes e a conta. Dá um veredito com o motivo, mas não abre os links.
+- **[Receita para a IA](.claude/skills/varredura/SKILL.md)**: guia a IA do começo ao fim: pergunta o que falta, faz a conta, pesquisa, salva a lista e mostra o filtro.
+
+**O que vem junto**
+
+- **[Programa para o computador](radar/)**: faz a conta, a régua, o pedido e o filtro por comandos. Deixa mudar o teto do teste e o prêmio pelo risco. Pede Python.
+- **[Exemplo das padarias](exemplos/padarias/)**: mostra uma varredura de 23/12/2026, com links, cinco ideias e filtro. Os valores das ideias, em reais, são estimativas da IA.
+- **[Playbook](PLAYBOOK.md)**: ensina a montar o kit da pasta vazia à primeira varredura, com pedidos para a IA e conferências. Tem em três idiomas.
+- **[Testes automáticos](tests/test_radar.py)**: conferem as contas, os vereditos e se a página e o programa chegam ao mesmo resultado. Essa comparação pede o Node.
+
 ---
 
 ## Instalação técnica

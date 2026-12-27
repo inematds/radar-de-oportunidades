@@ -27,6 +27,32 @@ Radar de Oportunidades is a free kit for anyone who has some money set aside and
 | **Playbook** (build it from scratch) | [PLAYBOOK.en.md](PLAYBOOK.en.md) | from an empty folder to your first scan with filtered results |
 | **Kit** (ready-to-use components) | this repository | calculator, prompt, skill, and filter, with 16 tests |
 
+## How much it costs
+
+The guide, the calculator, and the filter are free, and the kit doesn’t charge for use. Only the scan uses AI: you need one that can search the web, and it counts against your plan’s limit. Check the subscription price on the official website.
+
+- **🧠 AI:** Searches the web for real problems, with links, puts together the ideas, and looks for reasons each one might fail. It counts against your plan’s limit.
+- **⚙️ Software, no AI:** The numbers behind waiting, the prompt text, and the filter. They run in your browser or on your computer, without using any AI.
+
+## What’s in the kit
+
+This kit helps you compare a business idea with the money you already have invested, search for real problems with AI, and pick out what deserves a small test. Here’s what you get:
+
+**The main pieces**
+
+- **[Cost of waiting](kit/conta.js)**: shows how much your money earns while you wait: before tax, after tax, and after inflation. It's a simulation that assumes a constant rate.
+- **[Business benchmark](kit/index.html)**: calculates how much profit you need each month and how many months it would take for the business to match what you'd earn by leaving your money where it is.
+- **[Scan prompt](kit/pedido.js)**: guides the AI through four rounds: find signals with links, gather ideas, challenge each one, and design a test.
+- **[Idea filter](kit/filtro.js)**: checks the fields, whether there are two different sites, and the numbers. It gives a verdict with the reason, but it doesn't open the links.
+- **[Recipe for the AI (in Portuguese)](.claude/skills/varredura/SKILL.md)**: guides the AI from start to finish: it asks for missing information, runs the numbers, does the research, saves the list, and shows the filter results.
+
+**What's included**
+
+- **[Computer program](radar/)**: runs the calculation, the benchmark, the prompt, and the filter through commands. It lets you change the test spending cap and the risk premium. Requires Python.
+- **[Bakery example](exemplos/padarias/)**: shows a scan from December 23, 2026, with links, five ideas, and the filter. The amounts are in Brazilian reais, and the business figures are AI estimates.
+- **[Playbook](PLAYBOOK.en.md)**: teaches you how to build the kit, from an empty folder to your first scan, with prompts for the AI and checkpoints. It's available in three languages.
+- **[Automated tests](tests/test_radar.py)**: check the calculations, the verdicts, and whether the page and the program reach the same result. That comparison requires Node.
+
 ---
 
 ## Technical setup

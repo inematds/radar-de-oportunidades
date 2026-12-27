@@ -27,6 +27,32 @@ Radar de Oportunidades es un kit gratuito para quienes tienen dinero ahorrado y 
 | **Playbook** (construir desde cero) | [PLAYBOOK.es.md](PLAYBOOK.es.md) | desde una carpeta vacía hasta la primera búsqueda con resultados filtrados |
 | **Kit** (las piezas listas para usar) | este repositorio | calculadora, solicitud, skill y filtro, con 16 pruebas |
 
+## Cuánto cuesta
+
+La guía, la calculadora y el filtro son gratis y el kit no cobra por el uso. Solo la búsqueda usa IA: necesitas una que pueda buscar en internet, y esta consume el límite de tu plan. Consulta el precio de la suscripción en el sitio oficial.
+
+- **🧠 IA:** Busca problemas reales en internet, incluye enlaces, arma las ideias y trata de descartar cada una. Consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** El cálculo de la espera, el texto de la instrucción y el filtro. Funcionan en el navegador o en la computadora, sin consumir IA.
+
+## Qué incluye el kit
+
+Este kit te ayuda a comparar una idea de negocio con tu dinero sin usar, buscar problemas reales con la IA y separar lo que merece una prueba pequeña. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Cálculo de la espera](kit/conta.js)**: te muestra cuánto rinde el dinero sin usar: en bruto, después del impuesto y descontada la inflación. Es una simulación con tasa constante.
+- **[Referencia del negocio](kit/index.html)**: calcula cuánto te tiene que quedar al mes y en cuántos meses el negocio te daría lo mismo que dejar el dinero sin usar.
+- **[Instrucción de búsqueda](kit/pedido.js)**: guía a la IA en cuatro rondas: encontrar señales con enlace, reunir ideas, poner en duda cada una y diseñar una prueba.
+- **[Filtro de ideas](kit/filtro.js)**: revisa los campos, si hay dos sitios distintos y los números. Da un veredicto con su motivo, pero no abre los enlaces.
+- **[Receta para la IA (en portugués)](.claude/skills/varredura/SKILL.md)**: guía a la IA de principio a fin: pregunta lo que falta, hace el cálculo, investiga, guarda la lista y muestra el filtro.
+
+**Qué más incluye**
+
+- **[Programa para la computadora](radar/)**: hace el cálculo, la referencia, la instrucción y el filtro mediante comandos. Permite cambiar el tope de la prueba y la prima por riesgo. Requiere Python.
+- **[Ejemplo de las panaderías](exemplos/padarias/)**: muestra una búsqueda del 23 de diciembre de 2026, con enlaces, cinco ideas y filtro. Los montos de las ideas, en reales brasileños, son estimaciones de la IA.
+- **[Playbook](PLAYBOOK.es.md)**: te enseña a armar el kit desde la carpeta vacía hasta la primera búsqueda, con instrucciones para la IA y verificaciones. Está en tres idiomas.
+- **[Pruebas automáticas](tests/test_radar.py)**: verifican los cálculos, los veredictos y que la página y el programa lleguen al mismo resultado. Esa comparación requiere Node.
+
 ---
 
 ## Instalación técnica
